@@ -12,6 +12,7 @@ using ThreadDemo.Domain;
         Console.WriteLine("3. Proprietà del thread corrente");
         Console.WriteLine("4. Contatore senza lock");
         Console.WriteLine("5. Contatore con lock");
+        Console.WriteLine("6. Thread in background");
         Console.WriteLine("0. Esci");
         Console.Write("Scelta: ");
 
@@ -33,11 +34,15 @@ using ThreadDemo.Domain;
 
             case "4":
             case "5":
-                var result = experiments.RunCounter(useLock: choice == "5");
+                var result = experiments.RunCounter(userlock: choice == "5");
 
                 Console.WriteLine($"Atteso: {result.Expected}");
                 Console.WriteLine($"Ottenuto: {result.Actual}");
-                break; 
+                break;
+
+            case "6":
+                experiments.RunThreadBackground();
+                break;
 
             case "0":
                 return;
