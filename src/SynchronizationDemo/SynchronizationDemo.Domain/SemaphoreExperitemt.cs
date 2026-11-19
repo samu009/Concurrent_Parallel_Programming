@@ -1,5 +1,4 @@
 ﻿namespace SynchronizationDemo.Domain;
-
 public class SemaphoreExperiment
 {
     public void Run()
@@ -7,18 +6,20 @@ public class SemaphoreExperiment
         var stampante = new SemaphoreSlim(1,1);
         
         Thread[] lavoratori = new Thread[4];
-        int idlavoratore = 0;
 
         for(int i = 0; i < lavoratori.Length; i++)
         {
-            idlavoratore= i+1;
+            int idlavoratore= i+1;
+
             lavoratori[i] = new Thread(() =>
             {
-                Console.WriteLine($"ID: {idlavoratore} vuole accedere alla risorsa condivisa");
+                Console.WriteLine($"ID {idlavoratore} in attesa di accedere alla stampante.");
                 stampante.Wait();
-                Console.WriteLine($"ID: {idlavoratore} ottiene l'accesso alla risorsa condivisa");
-                Thread.Sleep(1500);
-                Console.WriteLine($"ID: {idlavoratore} rilascia la risorsa condivisa");
+
+                Console.WriteLine($"ID {idlavoratore} ha ottenuto l'accesso alla stampante.");
+                Thread.Sleep(2000);
+
+                Console.WriteLine($"ID {idlavoratore} ha terminato l'uso della stampante.");
                 stampante.Release();
             });
         }
@@ -28,10 +29,10 @@ public class SemaphoreExperiment
             lavoratore.Start();
         }
 
-        foreach(Thread lavoratore in lavoratori)
-        {
-            lavoratore.Join();
-        }
+        // foreach(Thread lavoratore in lavoratori)
+        // {
+        //     lavoratore.Join();
+        // }
 
         Console.WriteLine("tutti i lavoratori hanno terminato l'accesso alla stampante.");
     }

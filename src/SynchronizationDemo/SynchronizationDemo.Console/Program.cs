@@ -1,6 +1,7 @@
 ﻿using SynchronizationDemo.Domain;
 
 var semaforo = new SemaphoreExperiment();
+var producerCosumer = new ProducerCosumerExperiment();
 
 bool termina = false;
 
@@ -19,6 +20,7 @@ while (!termina)
             break;
 
         case "2":
+            producerCosumer.Run();
             break;
 
         case "3":
