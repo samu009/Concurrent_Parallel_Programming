@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ThreadDemo.Console")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+006805c6149427e063c1dab72c4b3546b39a7054")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0b1d12400462f069224a57cb82f4cd23c94c9cca")]
 [assembly: System.Reflection.AssemblyProductAttribute("ThreadDemo.Console")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ThreadDemo.Console")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
