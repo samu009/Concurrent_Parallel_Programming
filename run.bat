@@ -1,2 +1,2 @@
 
-dotnet run --project src\SynchronizationDemo\SynchronizationDemo.Console
+dotnet run --project src\AsyncParallelDemo\AsyncParallelDemo.Console
